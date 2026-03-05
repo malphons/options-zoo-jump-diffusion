@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "id": "jump-diffusion",
+      "name": "Jump-Diffusion (Merton)",
+      "short_description": "Add random jumps to geometric Brownian motion to capture sudden market moves. See how jump intensity, size, and volatility generate skew and excess kurtosis.",
+      "task": "volatility",
+      "subcategory": "stochastic",
+      "tags": ["merton", "jumps", "fat-tails"],
+      "year_introduced": 1976,
+      "key_paper": "Merton (1976)",
+      "complexity": "advanced",
+      "use_cases": ["Crash modeling", "Short-dated skew", "Tail risk pricing"],
+      "related_models": ["black-scholes", "heston"]
+    }
+  ]
+}

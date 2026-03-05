@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c2128"/>
+      <stop offset="100%" stop-color="#0d1117"/>
+    </linearGradient>
+    <linearGradient id="pathGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f0883e" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#f0883e" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#f0883e" stop-opacity="0.8"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="250" fill="url(#bgGrad)" rx="8"/>
+
+  <!-- Grid lines -->
+  <g stroke="#e6edf3" stroke-opacity="0.06" stroke-width="0.5">
+    <line x1="40" y1="30" x2="40" y2="210"/>
+    <line x1="130" y1="30" x2="130" y2="210"/>
+    <line x1="220" y1="30" x2="220" y2="210"/>
+    <line x1="310" y1="30" x2="310" y2="210"/>
+    <line x1="40" y1="60" x2="370" y2="60"/>
+    <line x1="40" y1="105" x2="370" y2="105"/>
+    <line x1="40" y1="150" x2="370" y2="150"/>
+    <line x1="40" y1="195" x2="370" y2="195"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="40" y1="210" x2="370" y2="210" stroke="#e6edf3" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="40" y1="30" x2="40" y2="210" stroke="#e6edf3" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- GBM reference path (smooth, dashed) -->
+  <polyline fill="none" stroke="#e6edf3" stroke-opacity="0.2" stroke-width="1.2" stroke-dasharray="4,3"
+    points="40,140 60,138 80,135 100,132 120,128 140,125 160,121 180,118 200,114 220,110 240,107 260,103 280,100 300,96 320,93 340,90 360,87"/>
+
+  <!-- Jump-diffusion path 1 (main, with sharp jumps) -->
+  <polyline fill="none" stroke="url(#pathGlow)" stroke-width="2.2" stroke-linejoin="round" filter="url(#glow)"
+    points="40,140 55,138 70,136 85,133 100,131
+            100,131 100,95
+            115,97 130,100 145,103
+            145,103 145,130
+            160,128 175,125 190,122 205,119
+            205,119 205,80
+            220,83 235,86 250,89
+            250,89 250,105
+            265,108 280,111 295,113 310,116
+            310,116 310,85
+            325,82 340,79 355,76 370,73"/>
+
+  <!-- Jump-diffusion path 2 (secondary) -->
+  <polyline fill="none" stroke="#f0883e" stroke-opacity="0.35" stroke-width="1.4" stroke-linejoin="round"
+    points="40,140 55,142 70,145 85,148
+            85,148 85,170
+            100,168 115,165 130,161 145,157 160,153
+            160,153 160,120
+            175,123 190,127 205,130
+            205,130 205,155
+            220,152 235,148 250,144 265,140
+            265,140 265,115
+            280,118 295,122 310,126 325,130
+            325,130 325,160
+            340,157 355,153 370,149"/>
+
+  <!-- Jump-diffusion path 3 (tertiary) -->
+  <polyline fill="none" stroke="#f0883e" stroke-opacity="0.2" stroke-width="1" stroke-linejoin="round"
+    points="40,140 55,137 70,133 85,130 100,126 115,123
+            115,123 115,155
+            130,158 145,162
+            145,162 145,140
+            160,137 175,133 190,129
+            190,129 190,100
+            205,103 220,107 235,112 250,117 265,122
+            265,122 265,90
+            280,87 295,83 310,79 325,75 340,71 355,67 370,63"/>
+
+  <!-- Jump indicators (vertical lightning bolts) -->
+  <g fill="none" stroke="#f0883e" stroke-width="1.5" stroke-opacity="0.6">
+    <path d="M100,131 L98,113 L102,113 L100,95"/>
+    <path d="M145,103 L143,117 L147,117 L145,130"/>
+    <path d="M205,119 L203,100 L207,100 L205,80"/>
+    <path d="M310,116 L308,100 L312,100 L310,85"/>
+  </g>
+
+  <!-- Small spark dots at jump points -->
+  <g fill="#f0883e" fill-opacity="0.9">
+    <circle cx="100" cy="95" r="2.5"/>
+    <circle cx="145" cy="130" r="2.5"/>
+    <circle cx="205" cy="80" r="2.5"/>
+    <circle cx="310" cy="85" r="2.5"/>
+  </g>
+
+  <!-- Title -->
+  <text x="200" y="24" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" letter-spacing="0.5">Jump-Diffusion</text>
+
+  <!-- Subtitle -->
+  <text x="200" y="242" text-anchor="middle" fill="#e6edf3" font-family="system-ui, -apple-system, sans-serif" font-size="9" fill-opacity="0.4">Merton (1976)</text>
+</svg>
